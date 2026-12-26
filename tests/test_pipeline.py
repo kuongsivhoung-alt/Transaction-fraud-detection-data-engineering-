@@ -39,10 +39,7 @@ def artifacts():
 
 
 def cell(notebook, marker):
-    path = ROOT / "notebooks" / notebook
-    if not path.exists():
-        pytest.skip("original notebooks are on the notebooks branch")
-    nb = json.loads(path.read_text(encoding="utf-8"))
+    nb = json.loads((ROOT / "notebooks" / notebook).read_text(encoding="utf-8"))
     return next(s for s in ("".join(c["source"]) for c in nb["cells"]) if marker in s)
 
 

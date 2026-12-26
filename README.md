@@ -2,7 +2,7 @@
 
 An academic project that detects fraudulent transactions in the PaySim dataset. A Random Forest model scores each transaction, and a Streamlit dashboard shows the results.
 
-The original notebooks have been turned into runnable modules in `src/`; the notebooks themselves are on the `notebooks` branch. The dashboard needs no database; the full pipeline uses a local MySQL database and PySpark.
+The original notebooks have been turned into runnable modules in `src/`; password-free copies are in `notebooks/`, and the original project layout is on the `notebook` branch. The dashboard needs no database; the full pipeline uses a local MySQL database and PySpark.
 
 ## Quick start
 
@@ -63,9 +63,9 @@ PaySim CSV
 |---|---|---|
 | 1. Split the raw data | `python -m src.data_processing.etl` | None; rebuilt from its output files |
 | 2. Load historical data into MySQL | `python -m src.data_processing.load_data` | `load_data.ipynb` |
-| 3. Train and save the best model | `python -m src.modeling.train` | `model.ipynb` |
+| 3. Train and save the best model | `python -m src.modeling.train` | `model_experiments.ipynb` |
 | 4. Send live transactions to MySQL | `python -m src.streaming.simulate` | `stream_simulator.ipynb` |
-| 5. Score new transactions with PySpark | `python -m src.inference.predict` | `prediction.ipynb` |
+| 5. Score new transactions with PySpark | `python -m src.inference.predict` | `pyspark_prediction.ipynb` |
 
 Step 3 replaces the saved model. Add `--output-dir some_folder` to keep it.
 
@@ -102,7 +102,7 @@ Below the charts you can view the alerts, all scored transactions, and the score
 
 ## Model
 
-`src/modeling/train.py` follows the original experiment (`model.ipynb` on the `notebooks` branch):
+`src/modeling/train.py` follows the original experiment in `notebooks/modeling/model_experiments.ipynb`:
 
 1. Keep only `TRANSFER` and `CASH_OUT`, the only types that contain fraud in PaySim.
 2. Split the data 80/20, stratified by the fraud label.
@@ -127,6 +127,7 @@ The model was chosen using this same test set, so those figures may be slightly 
 | `demo.py` | Streamlit dashboard with a live replay of PaySim transactions |
 | `artifacts/` | Saved model, scaler, and training metrics |
 | `data/raw/`, `data/processed/` | Local data, not included |
+| `notebooks/` | Original notebooks, kept for reference |
 | `sql/` | MySQL schema script |
 | `src/config.py` | Paths and database settings |
 | `src/data_processing/` | ETL, database loading, and shared feature preparation |
@@ -141,7 +142,7 @@ The model was chosen using this same test set, so those figures may be slightly 
 python -m pytest tests
 ```
 
-The tests need no database or PaySim data. Two of them compare against the original notebooks and are skipped when a local `notebooks/` folder is not present. The tests check that training, inference, and the dashboard build the same features as the notebooks, that `demo.py` runs on a small sample, and that training, streaming, and scoring behave correctly on small inputs. They do not cover model accuracy, the ETL, or the database connection.
+The tests need no database or PaySim data. They check that training, inference, and the dashboard build the same features as the notebooks, that `demo.py` runs on a small sample, and that training, streaming, and scoring behave correctly on small inputs. They do not cover model accuracy, the ETL, or the database connection.
 
 ## Known limitations
 
