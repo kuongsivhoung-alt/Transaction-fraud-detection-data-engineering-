@@ -1,0 +1,20 @@
+pandas
+numpy
+# Must match the version that saved the files in artifacts/
+scikit-learn==1.7.2
+imbalanced-learn
+xgboost
+lightgbm
+joblib
+matplotlib
+seaborn
+sqlalchemy
+pymysql
+cryptography
+python-dotenv
+pyspark
+
+streamlit>=1.35
+plotly>=5.20
+
+pytest

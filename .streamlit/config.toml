@@ -1,0 +1,3 @@
+# The dashboard colors come from a white-background Tableau workbook.
+[theme]
+base = "light"
