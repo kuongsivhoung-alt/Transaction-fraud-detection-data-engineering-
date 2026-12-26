@@ -2,7 +2,7 @@
 
 An academic project that detects fraudulent transactions in the PaySim dataset. A Random Forest model scores each transaction, and a Streamlit dashboard shows the results.
 
-The original notebooks have been turned into runnable modules in `src/`; password-free copies are in `notebooks/`, and the original project layout is on the `notebook` branch. The dashboard needs no database; the full pipeline uses a local MySQL database and PySpark.
+The original notebooks have been turned into runnable modules in `src/`; password-free copies are in `notebooks/`, and the original project files, including the Tableau workbook, are in `Notebook/`. The dashboard needs no database; the full pipeline uses a local MySQL database and PySpark.
 
 ## Quick start
 
@@ -127,7 +127,8 @@ The model was chosen using this same test set, so those figures may be slightly 
 | `demo.py` | Streamlit dashboard with a live replay of PaySim transactions |
 | `artifacts/` | Saved model, scaler, and training metrics |
 | `data/raw/`, `data/processed/` | Local data, not included |
-| `notebooks/` | Original notebooks, kept for reference |
+| `notebooks/` | Notebook copies used by the tests |
+| `Notebook/` | Original notebooks, SQL script, Tableau workbook, and model |
 | `sql/` | MySQL schema script |
 | `src/config.py` | Paths and database settings |
 | `src/data_processing/` | ETL, database loading, and shared feature preparation |

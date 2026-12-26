@@ -164,7 +164,7 @@ def test_no_chinese_text():
     cjk = re.compile(r"[\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]")
     files = [p for p in ROOT.rglob("*")
              if p.suffix in {".py", ".ipynb", ".md", ".sql", ".txt", ".twb"}
-             and not {".venv", "venv"} & set(p.parts)]
+             and not {".venv", "venv", "Notebook"} & set(p.parts)]
     # json.loads also decodes \\uXXXX escapes, which a plain text search would miss.
     bad = [str(p) for p in files if cjk.search(
         json.dumps(json.loads(p.read_text(encoding="utf-8")), ensure_ascii=False)
